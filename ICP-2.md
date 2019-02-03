@@ -27,13 +27,26 @@ The API seamlessly displays a data vs. time plot of the BPM conversion:
 ![BPM graph](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP2/BPMgraph.PNG)
 
 ### Workflow
-With the code provided, downloading the Arduino IDE is a natural first step. Making sure the Arduino Uno and the computer were communicating by selecting the proper port is then necessary in order to load the compiled code to the Arduino microcontroller.  
-Reviewing the code and the schematic provides insight into how the code commands functionality of the LEDs in the circuit. With the code successfully loaded, this understanding of the control flow allows for troubleshooting of any possible wiring errors.
-With the circuit built properly and the code executing as designed, it is then possible to make changes to the code with confidence. The code can now be authored for any number of functions.
+The provided code is downloaded to the Arduino IDE by making sure the Arduino Uno and the computer are communicating by selecting the proper port is necessary to load the compiled code to the Arduino microcontroller.  
+Reviewing the code and the schematic prior to building the circuit provides insight into how the code controls the functionality of the LCD. Importantly, it should be noted that the Arduino is communicating via I2C (serially) rather than the 4-bit parallel interface shown on the provided circuit diagram (given below). It also explains the serial-to-parallel module mounted to the LCD, which is not shown in the circuit diagram. This understanding is necessary for editing the provided code by removing pin references to the parallel connection setup and the necessity of including the LiquidCrystal_PCF8574-1.1.0.zip to the Library. The I2C data protocol will not work without it.
+
+A pulse sensor utilizes the analog (A0) pin on the Arduino with power and ground coming from the common VCC and Ground provided by the Arduino to the Bread Board. The potentiometer listed in the materials and shown on the circuit diagram is not used in preference to writing display instructions to the board via code instead. For this ICP, the default brightness at initialization is used. Using the TX and RX pins (1 and 0, respectively) which provide a 3.3V signal, it is not necessary to create the voltage divider shown on the circuit diagram to protect the Wifi board. Connecting wires are used as necessary.
+
+With the circuit built properly and the code executing as designed, it is then possible to make changes to the code with confidence. Changes can be seen on the LCD prior to attempting to send data to ThingSpeak.
+
+A ThingSpeak account is created. A unique channel provides an addressable API via a site-generated key. This key is used in the code to allow the visualization tool on Thingspeak to fetch data from the Arduino as a pass-through for the heartbeat sensor.
+
+The Arduino connects to the Wifi module via mobile hotspot. The Arduino can now connect to the thingspeak.com IP and address the public channel that was created. The ThingSpeak visualization tool fetches data and plots it in a data vs. time plot. The result is a heart rate vs. time chart.
 
 ### Circuit Diagram
-![MOD1 circuit diagram](https://github.com/DanielPLongo/490IOT/blob/master/ICP1/MOD1diagram.PNG)  
-The only modification to this diagram is that a lead needs to be connected from pin 2 on the Arduino Uno to the closed pin of the momentary switch in order to toggle pin 2 between high and low.
+![ICP2CircuitDiagram](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP2/ICP2CircuitDiagram.PNG)
+There are several modifications to this circuit:
+* the Arduino communicates via I2C SDA and SCL lines instead of a 4-bit parallel connection
+* the HD44780 LCD display has a serial-to-parallel converter mounted that is not shown in the diagram
+* the pot is not used in the circuit to control display brightness
+* the 3.3V TX and RX pins (1 and 0) are used instead of creating a voltage divider to reduce a 5V data pin to 3.3V
+
+
 ### Parameters
 The parameters of MOD1 and the Bonus activity are confined to the use of the Arduino Uno, the Arduino IDE, ports 3, 4 and 5 as outputs, port 2 as an input, a momentary switch, three LEDs, and the associated wiring. Power is provided to the board from the USB connection and the 5 volt and ground source pins on the Arduino Uno.  
 
