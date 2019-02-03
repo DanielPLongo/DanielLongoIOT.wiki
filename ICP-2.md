@@ -5,6 +5,8 @@
 
 
 ## Report
+### _Disclaimer_
+Our group was at a great disadvantage in finishing this ICP. 1 whole hour was lost wiring and rewiring the board, trouble shooting a problem that turned out to be three bad LCD screens. It was impossible to conceive that we would have three malfunctioning LCDs and so time was wasted troubleshooting code and circuitry that was absolutely correct. This gave the other groups a full hour advantage on what we would be able to accomplish. A code error in sending updated data was responsible for nearly another hour of troubleshooting circuitry when code was at fault. As a result, only Part 1 and Part 2 are represented in this report as the total content for ICP 2.
 ### Introduction
 The Internet of Things (IOT) is the interconnection of devices integrated into daily objects that will collect and share data with the purpose of using that data to improve every day life. This improvement in the quality of life can be measured in many different ways such as safety, efficiency, social connectivity, entertainment, the improvement of processes, personal enrichment, and so many others.  
 collect communicate analyze act
