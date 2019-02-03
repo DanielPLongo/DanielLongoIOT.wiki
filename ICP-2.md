@@ -45,15 +45,19 @@ There are several modifications to this circuit:
 * the HD44780 LCD display has a serial-to-parallel converter mounted that is not shown in the diagram
 * the pot is not used in the circuit to control display brightness
 * the 3.3V TX and RX pins (1 and 0) are used instead of creating a voltage divider to reduce a 5V data pin to 3.3V
+* the green LED was disregarded
 
 
 ### Parameters
-The parameters of MOD1 and the Bonus activity are confined to the use of the Arduino Uno, the Arduino IDE, ports 3, 4 and 5 as outputs, port 2 as an input, a momentary switch, three LEDs, and the associated wiring. Power is provided to the board from the USB connection and the 5 volt and ground source pins on the Arduino Uno.  
+The parameters of ICP 2 and the Bonus activity are confined to the use of the Arduino Uno, the Arduino IDE, digital pins as outputs, one analog pin, the 3.3V TX and RX pins (1 and 0), the SDA and SCL lines, a serial-to-parallel converter, a Wifi module board, 3 momentary switches, three LEDs, and the associated wiring. Power is provided to the Bread Board from the USB connection and the 5 volt and ground source pins on the Arduino Uno.  
 
 ### Evaluation & Discussion
-Although the basic circuit was very simple, two wiring mistakes were made. First, the LED leads were reversed, such that they would not illuminate. This was quickly observed and fixed. Second, the switch ground was left floating, resulting in erratic behavior. It was observed that grounding the wire from pin 2 would remedy the malfunction. From this it was deduced that the negative leg of the momentary switch needed to be tied to ground via a resistor to ensure that the pin would not float when in the open condition. Once this was done, the behavior of the hardware was representative of what was expected from the program.  
+The circuit was a bit more complicated, but still very easy to understand and to make modifications as necessary. What was not helpful to completion of the ICP was three bad LCD displays that cost an hour of valuable lab time before the malfunction was identified and corrected.   
 
-The bonus exercise, to make the LEDs behaved more like a traffic light, was a matter of varying the timing in the program. This was done successfully.  
+The time penalty in bad hardware and code troubleshooting put our group at a disadvantage to the rest of the class in finishing Part 3 and even trying for the Bonus points. 
+
+It was very helpful to have so much code provided. It would have been a very daunting task to have written the interface code to so many peripherals from scratch. Many thanks for the support!
+
 
 ### Conclusion
-This was the perfect lab for the time provided and as an introduction to the IOT concepts. The complexity was appropriate for all of the other supporting activities that had to be done for the first time, including the creation of the repository.
+The lab was very interesting. Even in the frustration of things not working as they should, there were valuable insights gained which might help in future troubleshooting. Also, the ICP itself was very intriguing. This small experiment with ThingSpeak opened many new possibilities for using IOT. For only two classes, it is very satisfying to see how much we have been exposed to already. It makes the upcoming classes that much more to look forward to. These are very simple, powerful tools that can be used for countless applications. It was a very interesting ICP.   
