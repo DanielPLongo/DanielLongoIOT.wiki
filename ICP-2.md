@@ -20,10 +20,11 @@ For PART 1, the Arduino is connected via USB to the computer. The Arduino IDE is
 
 The Arduino uses a serial-to-parallel board to communicate with the parallel interface of the HD44780. The Arduino SDA and SCL lines are connected to the converter. The converter then uses a shift register to package the serial data into an 8-bit word. The word is used to write to instruction to index the cursor and to write the characters representing the heartbeat data.
 
-For Part 2, the Arduino utilizes a Wifi board. the TX/RX ICs are combined with a small on-board antenna to provide the NIC to connect via mobile hotspot to the internet thingspeek.com ip address.
+For Part 2, the Arduino utilizes a Wifi board. The Wifi TX/RX ICs are combined with a small on-board antenna to provide the NIC to connect via mobile hotspot to the internet thingspeak.com ip address. The unique ThingSpeak channel provides an API key that allows the Arduino to selectively address a specific visualization tool. It is a powerful tool provided by Mathworks to quickly deploy this type of communication build.  
 
+The API seamlessly displays a data vs. time plot of the BPM conversion:
 
-illuminate 3 LEDs (green, yellow, and red) on a breadboard. The code is provided. The program configures ports 3,4, and 5 as outputs which will send power from the Arduino Uno board pin-outs to the LEDs via wires. The  program also configures port 2 as an input. Port 2 will detect a high or low voltage to the pin, provided by a momentary switch on the breadboard and provide the logic necessary for the program to execute an if/else statement. If the signal is low (open switch), only the green LED will be illuminated. If the signal is high (switch closed), the yellow and red LEDs will toggle with a 0.25 sec delay between them.
+![BPM graph](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP2/BPMgraph.PNG)
 
 ### Workflow
 With the code provided, downloading the Arduino IDE is a natural first step. Making sure the Arduino Uno and the computer were communicating by selecting the proper port is then necessary in order to load the compiled code to the Arduino microcontroller.  
