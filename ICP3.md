@@ -26,7 +26,7 @@ The final objective of the in-class-project defined the approach taken to comple
 
 Starting with the temperature and humidity sensor it was first necessary to make sure the proper libraries were included. This was true with each subsequent sensor. The libraries were found within the Arduino IDE repository.This accomplished, the proper wiring was connected, the code loaded to the Arduino, and the serial monitor was used to verify functionality. With a successful communication to the serial monitor from the Arduino, code was then edited to communicate the data to the LCD using the code from ICP 2 as a template.
 
-[tempsensor](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP3/tempsensor.PNG)
+![tempsensor](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP3/tempsensor.PNG)
 
 Since the code for the temperature sensor was easily editable for LCD communication, it was then inserted in the template code from ICP 2 for Arduino to Wifi connectivity with a new mobile hotspot and password. Once wireless connectivity was established, a new ThingSpeak channel was made and new API key included in the code. The data from the temperature sensor was successfully populated in the visualization window using the 'updatebeat' subroutine from ICP 2. The function was edited to pass two variables (char, int) so that each new sensor added to the code loop could pass its title and value to one subroutine call.
 
