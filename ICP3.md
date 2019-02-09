@@ -34,44 +34,37 @@ Since the code for the temperature sensor was easily editable for LCD communicat
 
 Once the temperature and humidity were successfully passed end-to-end it was clear the code could accommodate the rest of the sensors. Testing then resumed with the other sensors.
 
-The next sensor to be integrated was the barometer. Principally, the objective was to obtain readings from the sensor and post them to ThingSpeak. It was clear that the sensor code had variables that set its calibration. However, time was not invested during ICP 3 to learn more about the sensors to make the data more accurate.  
+The next sensor to be integrated was the barometer. Principally, the objective was to obtain readings from the sensor and post them to ThingSpeak. It was clear that the sensor code had variables that set its calibration. However, time was not invested during ICP 3 to learn more about the sensors to make the data more accurate, so the values for pressure and altitude change, but they are not accurate. The other concern addressed with the barometer was that it needed the same SDA/SCL lines for serial communication that the LCD uses. Typically this would mean setting up an I2C protocol to address the peripherals individually on a common bus. However, since information is only sent to the LCD and only received from the barometer, they could occupy the same bus without addressing. Any information out would only be read by the LCD and any information in would only be coming from the barometer.
 
-The API seamlessly displays a data vs. time plot of the BPM conversion:
+The light sensor and the UV sensor both need an analog pin on the Arduino. Analog pins A0 and A1, respectively, were used for these connections. The power for these ICs, like the others came from the common 5VDC and Ground buses. Once connected, ThingSpeak was monitored for updated data to prove in functionality.
 
-![BPM graph](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP2/BPMgraph.PNG)
+Lastly, the dust sensor was connected to discrete I/O pins, code included in the main loop, and tested for functionality. All units now report to ThingSpeak and can be seen updating correctly:
+![ThingSpeak readings](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP3/thingspeak.PNG)
 
 ### Workflow
-The provided code is downloaded to the Arduino IDE by making sure the Arduino Uno and the computer are communicating by selecting the proper port is necessary to load the compiled code to the Arduino microcontroller.  
-Reviewing the code and the schematic prior to building the circuit provides insight into how the code controls the functionality of the LCD. Importantly, it should be noted that the Arduino is communicating via I2C (serially) rather than the 4-bit parallel interface shown on the provided circuit diagram (given below). It also explains the serial-to-parallel module mounted to the LCD, which is not shown in the circuit diagram. This understanding is necessary for editing the provided code by removing pin references to the parallel connection setup and the necessity of including the LiquidCrystal_PCF8574-1.1.0.zip to the Library. The I2C data protocol will not work without it.
+Code was provided for the individual peripheral ICs. Each was tested using the Serial Monitor in the Arduino IDE before attempting to send data to the LCD. The LCD communication code and the Wifi-to-ThingSpeak code from ICP 2 was used as a template. Once a sensor was proved-in, its code was incorporated in the main loop of the 'weatherstation' code. This way troubleshooting was easier.
 
-A pulse sensor utilizes the analog (A0) pin on the Arduino with power and ground coming from the common VCC and Ground provided by the Arduino to the Bread Board. The potentiometer listed in the materials and shown on the circuit diagram is not used in preference to writing display instructions to the board via code instead. For this ICP, the default brightness at initialization is used. Using the TX and RX pins (1 and 0, respectively) which provide a 3.3V signal, it is not necessary to create the voltage divider shown on the circuit diagram to protect the Wifi board. Connecting wires are used as necessary.
+Connections were made with a combination of pins. The LCD and barometer shared a common I2C bus, the light and UV sensors used analog pins, and the remaining sensors used discrete input/output pins. All sensors drew power from a common 5VDC bus provided through the Arduino to the breadboard.
 
-With the circuit built properly and the code executing as designed, it is then possible to make changes to the code with confidence. Changes can be seen on the LCD prior to attempting to send data to ThingSpeak.
+Code was written to establish a connection through the Wifi module to a mobile hotspot and then to a newly created ThingSpeak channel. Once data from a sensor was seen on the Serial Monitor, code was changed to send it to the LCD. Once the LCD was functional, the code was edited to send the sensor's data to ThingSpeak via an update subroutine. By passing a value for a unique field chart for each sensor, a complete page of data charts was created showing each sensor.
 
-A ThingSpeak account is created. A unique channel provides an addressable API via a site-generated key. This key is used in the code to allow the visualization tool on Thingspeak to fetch data from the Arduino as a pass-through for the heartbeat sensor.
-
-The Arduino connects to the Wifi module via mobile hotspot. The Arduino can now connect to the thingspeak.com IP and address the public channel that was created. The ThingSpeak visualization tool fetches data and plots it in a data vs. time plot. The result is a heart rate vs. time chart.
-
-### Circuit Diagram
-![ICP2CircuitDiagram](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP2/ICP2CircuitDiagram.PNG)
-There are several modifications to this circuit:
-* the Arduino communicates via I2C SDA and SCL lines instead of a 4-bit parallel connection
-* the HD44780 LCD display has a serial-to-parallel converter mounted that is not shown in the diagram
-* the pot is not used in the circuit to control display brightness
-* the 3.3V TX and RX pins (1 and 0) are used instead of creating a voltage divider to reduce a 5V data pin to 3.3V
-* the green LED was disregarded
+### Circuit
+![weather station circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP3/weatherstationcircuit.PNG)
+* the Arduino and barometer communicate via I2C SDA and SCL lines
+* the HD44780 LCD display has a serial-to-parallel converter
+* the 3.3V TX and RX pins (1 and 0) are used for the Wifi module communication
+* the light sensor and UV sensor use analog pins A0 and A1, respectively
+* the temperature and humidity sensor uses discrete Pin 7
+* the dust sensor uses discrete Pin 8
 
 
 ### Parameters
-The parameters of ICP 2 and the Bonus activity are confined to the use of the Arduino Uno, the Arduino IDE, digital pins as outputs, one analog pin, the 3.3V TX and RX pins (1 and 0), the SDA and SCL lines, a serial-to-parallel converter, a Wifi module board, 3 momentary switches, three LEDs, and the associated wiring. Power is provided to the Bread Board from the USB connection and the 5 volt and ground source pins on the Arduino Uno.  
+The parameters of ICP 3 and the Bonus activity use the Arduino Uno, the Arduino IDE, digital pins as outputs, two analog pins, the 3.3V TX and RX pins (1 and 0), the SDA and SCL lines, a serial-to-parallel converter, a Wifi module board, temperature and humidity sensor, barometer, light sensor, dust sensor, UV sensor, and the associated wiring. Power is provided to the Bread Board from the USB connection and the 5 volt and ground source pins on the Arduino Uno.  
 
 ### Evaluation & Discussion
-The circuit was a bit more complicated, but still very easy to understand and to make modifications as necessary. What was not helpful to completion of the ICP was three bad LCD displays that cost an hour of valuable lab time before the malfunction was identified and corrected.   
-
-The time penalty in bad hardware and code troubleshooting put our group at a disadvantage to the rest of the class in finishing Part 3 and even trying for the Bonus points. 
-
-It was very helpful to have so much code provided. It would have been a very daunting task to have written the interface code to so many peripherals from scratch. Many thanks for the support!
+It was very helpful to have the provided code and library include names for the sensors. The include files were easy to find within the Arduino repository. It was also very beneficial to have the code from ICP 2 as a template for LCD, Wifi, and ThingSpeak communication. For the most part the lab went smoothly. Again, it took a lot of time, but even the bonus material was completed before 9pm.
+Some code complications arose as a result of the Arduino IDE auto-saving changes. Good workflow includes using time-stamped versions. Without a series of revisions it was very difficult to isolate what changes broke the code. Fortunately, not much time was wasted chasing these issues.
 
 
 ### Conclusion
-The lab was very interesting. Even in the frustration of things not working as they should, there were valuable insights gained which might help in future troubleshooting. Also, the ICP itself was very intriguing. This small experiment with ThingSpeak opened many new possibilities for using IOT. For only two classes, it is very satisfying to see how much we have been exposed to already. It makes the upcoming classes that much more to look forward to. These are very simple, powerful tools that can be used for countless applications. It was a very interesting ICP.
+Another very interesting ICP. It was surprising how many tasks the Arduino could handle. It is clear that even a simple microcontroller can handle a great many tasks for IOT applications. It is good to have a growing library of routines. These routines will be referenced and duplicated for future projects outside of class as well.
