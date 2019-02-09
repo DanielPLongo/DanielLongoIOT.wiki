@@ -1,6 +1,6 @@
-## Videos
+# Videos
 
-In two parts so as to push them to the repository. Otherwise, too big at 150MB. The videos are also upside down...sorry.
+In two parts so as to push them to the repository. Otherwise, too big at 150MB.
 
 [Video 1](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP3/ICP3Video1.mp4)
 
