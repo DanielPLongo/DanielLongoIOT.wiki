@@ -30,6 +30,8 @@ Starting with the temperature and humidity sensor it was first necessary to make
 
 Since the code for the temperature sensor was easily editable for LCD communication, it was then inserted in the template code from ICP 2 for Arduino to Wifi connectivity with a new mobile hotspot and password. Once wireless connectivity was established, a new ThingSpeak channel was made and new API key included in the code. The data from the temperature sensor was successfully populated in the visualization window using the 'updatebeat' subroutine from ICP 2. The function was edited to pass two variables (char, int) so that each new sensor added to the code loop could pass its title and value to one subroutine call.
 
+![updatebeat code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP3/updatebeat.PNG)
+
 Once the temperature and humidity were successfully passed end-to-end it was clear the code could accommodate the rest of the sensors. Testing then resumed with the other sensors.
 
 The next sensor to be integrated was the barometer. Principally, the objective was to obtain readings from the sensor and post them to ThingSpeak. It was clear that the sensor code had variables that set its calibration. However, time was not invested during ICP 3 to learn more about the sensors to make the data more accurate.  
