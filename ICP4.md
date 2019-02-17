@@ -1,4 +1,4 @@
-### Pics and Code for All Parts and Bonus
+### Pics and Code for All Parts
 
 [Node Architecture](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP4/WXNodeRed.PNG)
 
