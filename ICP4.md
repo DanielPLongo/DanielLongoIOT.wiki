@@ -44,6 +44,8 @@ Next, a function node was created to write JavaScript that would isolate the des
 
 Now that the correct data was verified, the final Twitter node could be used as the endpoint. Once the twitter node was configured using the keys and passwords from the developer account, the message could be sent and the flow circuit completed.
 
+![Twitter Message](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP4/WXTwitter.PNG)
+
 Additionally, the node-red-dashboard was installed. This allowed for a separate browser-based GUI to display the message. Looking at the documentation, this UI can be very robust and display such items as graphs, sliders, gauges, and others. 
 
 ### Circuit
