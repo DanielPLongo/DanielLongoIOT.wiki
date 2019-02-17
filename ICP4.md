@@ -40,23 +40,24 @@ Constructing the code begins with the inject node. This creates a timestamp queu
 
 First, the OpenWeatherMap node was tested. The node setup is clear and simple. It requires only the API key and the few fields that need to be defined are clearly labeled. Completing the GUI circuit from timestamp to openweathermap to msg.payload output the weather information to the debug window as parsed json data.
 
+Next, a function node was created to write JavaScript that would isolate the description object within the message payload from the openweathermap node. Having filtered this text and sending it on as a new message to the next node, the debug node was once again used to output the data to the debug window. This verified that only the desired string data was all that was being passed along.
+
+Now that the correct data was verified, the final Twitter node could be used as the endpoint. Once the twitter node was configured using the keys and passwords from the developer account, the message could be sent and the flow circuit completed.
+
+Additionally, the node-red-dashboard was installed. This allowed for a separate browser-based GUI to display the message. Looking at the documentation, this UI can be very robust and display such items as graphs, sliders, gauges, and others. 
+
 ### Circuit
-![weather station circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP3/weatherstationcircuit.PNG)
-* the Arduino and barometer communicate via I2C SDA and SCL lines
-* the HD44780 LCD display has a serial-to-parallel converter
-* the 3.3V TX and RX pins (1 and 0) are used for the Wifi module communication
-* the light sensor and UV sensor use analog pins A0 and A1, respectively
-* the temperature and humidity sensor uses discrete Pin 7
-* the dust sensor uses discrete Pin 8
+The Node Red Flow Circuit
+![Node Red Flow Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP4/WXNodeRed.PNG)
 
 
 ### Parameters
-The parameters of ICP 3 and the Bonus activity use the Arduino Uno, the Arduino IDE, digital pins as outputs, two analog pins, the 3.3V TX and RX pins (1 and 0), the SDA and SCL lines, a serial-to-parallel converter, a Wifi module board, temperature and humidity sensor, barometer, light sensor, dust sensor, UV sensor, and the associated wiring. Power is provided to the Bread Board from the USB connection and the 5 volt and ground source pins on the Arduino Uno.  
+The parameters of ICP 4 are the Node Red software, libraries, pallet, and dashboard, the OpenWeatherMap.org site and API, and the Twitter user and developer sites and applicable App creation with its associated API keys and passwords.
+
 
 ### Evaluation & Discussion
-It was very helpful to have the provided code and library include names for the sensors. The include files were easy to find within the Arduino repository. It was also very beneficial to have the code from ICP 2 as a template for LCD, Wifi, and ThingSpeak communication. For the most part the lab went smoothly. Again, it took a lot of time, but even the bonus material was completed before 9pm.
-Some code complications arose as a result of the Arduino IDE auto-saving changes. Good workflow includes using time-stamped versions. Without a series of revisions it was very difficult to isolate what changes broke the code. Fortunately, not much time was wasted chasing these issues.
+The recorded lecture that was posted in lieu of class being cancelled did not really present the Node Red program. The most time spent was not realizing that there was more data coming from the openweathermap than was shown in the debug window. Trying to build a custom function to pull in the requisite text and data proved fruitless. Trying to match the data shown in the example of the deliverable required both data and original text. However, a solution was not found as how to convert numeric data into a string without the JavaScript defaulting to the [object Object] text when it cannot decipher the data properly. Once it was discovered that the openweathermap data in the debug window could be expanded, it was then observed that the text for the ICP deliverable was simply found in the description object within the msg.payload and no real custom scripting had to be accomplished. Many websites were consulted trying to find an answer to the [object Object] problem, but no solution has yet been found.
 
 
 ### Conclusion
-Another very interesting ICP. It was surprising how many tasks the Arduino could handle. It is clear that even a simple microcontroller can handle a great many tasks for IOT applications. It is good to have a growing library of routines. These routines will be referenced and duplicated for future projects outside of class as well.
+Despite the frustration in trying to build a custom function which proved not to be necessary in the end, the ICP was very interesting and the introduction to Node Red and how to use nodes and APIs opens up so many more opportunities for developing projects within IOT.
