@@ -23,9 +23,9 @@ In this assignment we were to take our previous weather station and augment it w
 Unfortunately we did not have a heartbeat monitor but we have done everything else. We approached this problem by taking our existing weather station code and modifying it. First we added tolerances for each sensor and wrote a function which would check to ensure that we were within tolerances. If not, we blink an LED, set off a buzzer and display a warning on our LCD. A small python script was also written in order to pull our data from ThingSpeak and send it to AdaFruit. Because that script pulls data from the most recent data package we sent to ThingSpeak and we were sending data after every individual sensor, we modified our arduino code to collect all our sensor's data and then send one big packet with data for all of them. Once that was function we were able to forward that data to Adafruit much more easily.
 
 
-## Our dashboard.
+## Adafruit Dashboard.
 
-![Adafruit Dashboard](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/Lab1.2.png)
+![Adafruit Dashboard](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/FullDashboard.PNG)
 
 
 ## Workflow
