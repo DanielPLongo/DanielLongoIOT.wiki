@@ -20,7 +20,7 @@ Unfortunately we did not have a heartbeat monitor but we have done everything el
 
 
 **Our dashboard.
-![https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/Lab1.2.png](Dashboard)
+![Adafruit Dashboard](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/Lab1.2.png)
 
 
 **Workflow
