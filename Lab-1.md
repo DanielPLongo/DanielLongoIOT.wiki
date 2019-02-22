@@ -31,20 +31,17 @@ Unfortunately we did not have a heartbeat monitor but we have done everything el
 ## Workflow
 
 Much of the code was available through the code we wrote for ICP3. We weren't able to add the heartbeat code from ICP2 because we did not have a heartbeat monitor so instead we started incorporating our warning lights, buzzers and on/off switch. While Dan was doing that I was refactoring the arduino code to make our packets to ThingSpeak incorporate all our sensor data and writing a small python script to pull data from ThingSpeak and send it to AdaFruit. Dan then wrote more arduino code to test that our values were in acceptable ranges and then alert the user if not and to incorporate the buttons to create an on/off switch. While he did this I set up the dashboard in Adafruit to display our data.
-![Python Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/Lab1.1.png)
-### python script running and a modification to our Arduino data sending code
 
-## 
-Circuit Diagram
+![Python Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/Lab1.1.png)
+### _python script running and a modification to our Arduino data sending code_
+
+## Circuit Diagram
+
 ![SafePic](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/Safepic.jpg)
 
 ![WarningPic](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/Warningpic.jpg)
 
 ![PrecautionPic](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab1/Precautionpic.jpg)
-
-
-
-[Code](https://github.com/DanielPLongo/DanielLongoIOT/tree/master/Lab1/Lab1FinalCode)
 
 ## Parameters
 
