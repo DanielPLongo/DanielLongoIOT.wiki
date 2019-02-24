@@ -24,6 +24,7 @@ With the information from the mqtt node and the http node, a comparison could be
 
 ### Workflow
 It is always a good idea when using new scripts or functions to test them individually before putting them all together. Using a basic timestamp input to trigger the nodes and a debug node to see the behavior in the output window, functionality and error correction was possible at each step for each node.
+
 http: using the API for openweathermap.org, the string information for the current weather in Pleasant Hill, Missouri was obtained.
 
 convert to Json: is necessary to convert the string into data that could be indexed for easier separation.
