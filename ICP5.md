@@ -1,12 +1,7 @@
-### Pics, Code, and Video
+### Code and Video
 
-[Node Architecture](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP4/WXNodeRed.PNG)
-
-[Function Node Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP4/WXnodeCode.PNG)
-
-[Weather UI](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP4/WXdashboard.PNG)
-
-[Twitter Message](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP4/WXTwitter.PNG)
+[Node Red Flow Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP5/ICP5FlowCode.txt)
+[Video](https://youtu.be/_5lJ1nq2GMA)
 
 
 ## Report
@@ -56,7 +51,7 @@ function: then concatenates the values into a single message and is sent to the 
 
 ### Circuit
 The Node Red Flow Circuit
-![Node Red Flow Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP4/WXNodeRed.PNG)
+![ICP5 Node Red Flow Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP5/ICP5FlowScreenshot.PNG)
 
 
 ### Parameters
