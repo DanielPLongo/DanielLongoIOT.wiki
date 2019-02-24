@@ -47,9 +47,11 @@ mqtt: as noted before, collects METAR data from an airport.
 
 change: the temperature message to be compared is a string with the letter "C" appended to the temperature value do represent degrees Centigrade. It must be removed in order to leave a number which can then be compared to the local temperature obtained previously for Pleasant Hill, Missouri. This is accomplished with the Change method- basically a simple find and replace. The "C" is found and replaced with a null value.
 
-convert to Json
-range 
-function
+convert to Json: converts the string just edited into a number for comparison purposes.
+
+range: converts the number in degrees Centigrade to degrees Fahrenheit so that it can be compared equally with the Pleasant Hill, Missouri temperature obtained previously.
+
+function: then concatenates the values into a single message and is sent to the websocket out to be read, along with the other message on the websocket in.
 
 ### Circuit
 The Node Red Flow Circuit
@@ -57,12 +59,13 @@ The Node Red Flow Circuit
 
 
 ### Parameters
-The parameters of ICP 4 are the Node Red software, libraries, pallet, and dashboard, the OpenWeatherMap.org site and API, and the Twitter user and developer sites and applicable App creation with its associated API keys and passwords.
-
+The parameters of ICP 5 are the Node Red software, libraries, pallet, and dashboard, the openweathermap.org site and API, and the wss://echo.websocket.org site.
 
 ### Evaluation & Discussion
-The recorded lecture that was posted in lieu of class being cancelled did not really present the Node Red program. The most time spent was not realizing that there was more data coming from the openweathermap than was shown in the debug window. Trying to build a custom function to pull in the requisite text and data proved fruitless. Trying to match the data shown in the example of the deliverable required both data and original text. However, a solution was not found as how to convert numeric data into a string without the JavaScript defaulting to the [object Object] text when it cannot decipher the data properly. Once it was discovered that the openweathermap data in the debug window could be expanded, it was then observed that the text for the ICP deliverable was simply found in the description object within the msg.payload and no real custom scripting had to be accomplished. Many websites were consulted trying to find an answer to the [object Object] problem, but no solution has yet been found.
+This was pretty much a self-taught ICP. Each node had to be investigated and tutorials and message boards had to be scrubbed for examples of how each node worked and for sites that would be applicable to the http and websocket nodes. It was a very time consuming but interesting. There is still much to learn. 
+
+It was observed that sometimes the nodes could become corrupted, such as the range node that would no longer convert properly. It is suspected that all of the wiring and rewiring may have been at issue. Nevertheless, it was necessary to delete the nodes entirely and reconstruct them. A lot of time was wasted thinking it was a coding issue when it was actually a software bug issue.
 
 
 ### Conclusion
-Despite the frustration in trying to build a custom function which proved not to be necessary in the end, the ICP was very interesting and the introduction to Node Red and how to use nodes and APIs opens up so many more opportunities for developing projects within IOT.
+This was a difficult ICP. There are many concepts that are still not fully understood and will have to be revisited. The ICP did give insight into how Node Red can be used to incorporate the data obtained using the methods from previous ICPs. This was a good introduction to making the data packaged for practical and more dynamic applications.
