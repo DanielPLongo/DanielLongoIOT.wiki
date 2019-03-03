@@ -51,13 +51,12 @@ The hardware circuit used with the Node Red flow above:
 ![Hardware Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/CircuitPic.jpg)
 
 ### Parameters
-The parameters of ICP 5 are the Node Red software, libraries, pallet, and dashboard, the openweathermap.org site and API, and the wss://echo.websocket.org site.
+The parameters of ICP 6 incorporate the Node Red dashboard, the Node Red libraries, the Node Red flow, the Arduino, a serial connection, three LEDs, and various elements.
 
 ### Evaluation & Discussion
-This was pretty much a self-taught ICP. Each node had to be investigated and tutorials and message boards had to be scrubbed for examples of how each node worked and for sites that would be applicable to the http and websocket nodes. It was a very time consuming but interesting. There is still much to learn. 
+This was a very straight-forward ICP. Lessons learned on previous ICPs definitely helped save time in circuit implementation and code. It is gratifying that experience is helping to take the difficulty out of the project. More time will have to be given to looking at the Arduino 'Standard Firmata' sketch to better understand exactly how Node Red is being able to communicate with the Arduino.
 
-It was observed that sometimes the nodes could become corrupted, such as the range node that would no longer convert properly. It is suspected that all of the wiring and rewiring may have been at issue. Nevertheless, it was necessary to delete the nodes entirely and reconstruct them. A lot of time was wasted thinking it was a coding issue when it was actually a software bug issue.
-
+Likewise, the bonus material in how to create a custom node will prove to be very useful in future applications. It is similar to constructing an include file in software. It will be an important tool going forward.
 
 ### Conclusion
-This was a difficult ICP. There are many concepts that are still not fully understood and will have to be revisited. The ICP did give insight into how Node Red can be used to incorporate the data obtained using the methods from previous ICPs. This was a good introduction to making the data packaged for practical and more dynamic applications.
+Thankfully, this ICP was not as difficult as past projects. Part of this was due to the very focused deliverables and part was due to all of the lessons learned while completing previous projects. Once again it proved to be a very interesting project. The application of the material learned in this ICP is very clear, especially as it relates to IOT projects.
