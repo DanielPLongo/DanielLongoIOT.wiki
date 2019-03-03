@@ -13,52 +13,42 @@
 ## Report
 
 ### Introduction
-Becoming familiar with the nodes in Node Red is a way to both visualize and simplify the coding process. ICP4 introduced the concept of using APIs to access data from the internet and send data to the internet in a simple flow. This ICP adds complexity in the form of gathering data from multiple sources, filtering it, changing it, concatenating it, and sending the data out again in a complex use case. The methodology of doing so can be applied to any use case. 
+Previous topics have covered the use of Node Red to receive information from remote systems. Full integration of an application, be it hardware or software, naturally requires the ability to send information to the remote systems as well. 
+In the advanced applications that have been discussed, whether it be home health care or property security for instance, it is desirable to be able to act on the data that is collected and analyzed. Even the weather station project, if it instead is representative of environmental controls for a home, the homeowner might wish to change the temperature in the house while away if pets are at home and changes in weather send an alert and require a change. This ability closes the loop on the functionality and interconnection of the IOT.
  
 ### Objectives
-The objective of ICP5 is to further demonstrate the utility of Node Red in a complex use case, building off of 8 nodes; the switch, change, range, rbe, http, file, websocket, and mqtt nodes.
+The objective of ICP 6 is to learn how to control the Arduino (representative of any remote system) using Node Red.
 
 ### Approaches/Methods
-The mqtt node call, since it is strictly an input needed to be folded into the flow as a comparison. Looking at the information being received from the test site, test.mosquitto.org, it became apparent that this was METAR (Meteorological Aerodrome Report) information. Principally, this consists of weather information such as pressure, altitude, dewpoint, humidity, temperature, etc. Immediately it was clear that the previous ICPs dealing with weather reports would be applicable to a practical use case. Since the API key was already obtained from openweather.org and the Json data is similar to that which will be read in the future from the weather station project, it seemed logical to use that website for the http node call. 
+Since the Arduino is the platform of choice for functional integration with Node Red it is necessary to add nodes to the Node Red flow that will work specifically with the Arduino. Fortunately, there are nodes already developed and it is just a matter of installing them using the simple command:
 
-With the information from the mqtt node and the http node, a comparison could be made from the two locations.
+npm install node-red-node-arduino
+
+Once installed on the local system, the Arduino nodes can be added to the Node Red dashboard by going to Manage Pallet\Install and using the Search feature and keyword 'arduino'. Once installed, the nodes will appear with a new 'Arduino' category in the navigation bar. One node represents information sent from Node Red to the Arduino and the other node receives information from the Arduino into the Node Red flow.
+
+The other bit of code to consider is that which is loaded to the Arduino. The Arduino IDE has in its library a sketch that, when loaded, will configure the Arduino to send and receive instructions from Node Red. It can be found using the following path:
+
+Arduino IDE\Files\Examples\Firmata\Standard  Firmata
+
+The deliverables for the ICP are similar in nature and require a repeating input to clock the instructions to turn the LEDs on and off. A function node is created for Part 1 that simply toggles the state of the LED. The Node Red flow appears as follows:
+
+![Part 1 Flow](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/Part1pic.PNG)
+
+Part 2 is then created to send multiple messages on each clock cycle to command the Arduino to set the appropriate pins high or low to make a sequencing of lights to imitate a stop light. The Node Red flow appears as follows:
+
+![Part 2 Flow](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/Part2.PNG)
+
+Once the flow is deployed and the recurring timestamp is initiated, the function commands the Arduino and the LEDs respond accordingly.
 
 ### Workflow
-It is always a good idea when using new scripts or functions to test them individually before putting them all together. Using a basic timestamp input to trigger the nodes and a debug node to see the behavior in the output window, functionality and error correction was possible at each step for each node.
+As a matter of practice it is always a good idea to test steps as they are developed rather than try to build the complete circuit and code and then troubleshoot what may turn out to be multiple issues. Build a little, test a little, build a little more, is a good practice. To that end, a simple Arduino code was written and tested independent of Node Red just to make sure that the Arduino and the wiring to the LEDs was correct. This proved valuable, as a bad board connection failed to provide a good path for the LED circuit. Had this not been tested in this manner it is likely that a lot of time would have been wasted trying to troubleshoot a software problem that did not exist.
 
-http: using the API for openweathermap.org, the string information for the current weather in Pleasant Hill, Missouri was obtained.
-
-convert to Json: is necessary to convert the string into data that could be indexed for easier separation.
-
-extract code function: isolates the temperature data that is in the message in degrees Kelvin.
-
-_var WX = {payload:msg.payload.main.temp};_
-_return WX;_
-
-range: converts the Kelvin range into degrees Fahrenheit
-
-rbe: is set such that the temperature information updates only when there is a one-degree change in the data.
-
-switch: compares the temperature value in Fahrenheit against selected parameters, such that when the temperature is less than 50 degrees it is considered cold, when it is between 50 and 80 degrees it is considered nice, and when it is above 80 degrees it is considered hot.
-
-file: based on which temperature condition is observed (cold, nice, or hot) a file with the appropriate message is opened from a text file on the local machine and sent to the websocket.
-
-websocket: is a test site, wss://echo.websocket.org, that allows the user to send a message and then hear it back on the same site.
-
-mqtt: as noted before, collects METAR data from an airport.
-
-change: the temperature message to be compared is a string with the letter "C" appended to the temperature value do represent degrees Centigrade. It must be removed in order to leave a number which can then be compared to the local temperature obtained previously for Pleasant Hill, Missouri. This is accomplished with the Change method- basically a simple find and replace. The "C" is found and replaced with a null value.
-
-convert to Json: converts the string just edited into a number for comparison purposes.
-
-range: converts the number in degrees Centigrade to degrees Fahrenheit so that it can be compared equally with the Pleasant Hill, Missouri temperature obtained previously.
-
-function: then concatenates the values into a single message and is sent to the websocket out to be read, along with the other message on the websocket in.
+Having corrected the problem, a simple toggle function node was created in Node Red and the pin command to the LED was successful on the first try. A different laptop was used to create the code for Part 2 and again, much time would have been lost had it not already been determined in previous ICPs that the laptop in question had a habit of dropping the COM port without sending a message. A quick correction to this issue and the flow worked correctly. As mentioned previously, the use of multiple messages from a single function node learned in ICP 5 was key to being able to control the LEDs effectively.
 
 ### Circuit
-The Node Red Flow Circuit
-![ICP5 Node Red Flow Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP5/ICP5FlowScreenshot.PNG)
+The hardware circuit used with the Node Red flow above:
 
+![Hardware Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/CircuitPic.jpg)
 
 ### Parameters
 The parameters of ICP 5 are the Node Red software, libraries, pallet, and dashboard, the openweathermap.org site and API, and the wss://echo.websocket.org site.
