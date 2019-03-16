@@ -1,6 +1,6 @@
 ### Code and Video
 
-[Video](https://youtu.be/1pPCsiZEDnI)
+[Video](https://youtu.be/Zz26EXnrD9g)
 
 [Part 1 Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/Part1Code.txt)
 
