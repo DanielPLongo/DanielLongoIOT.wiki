@@ -2,59 +2,33 @@
 
 [Video](https://youtu.be/Zz26EXnrD9g)
 
-[Part 1 Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/Part1Code.txt)
+[Python Code for Raspberry Pi](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP8/snippet-1.py)
 
-[Part 2 Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/Part2.json)
-
-[Bonus Files](https://github.com/DanielPLongo/DanielLongoIOT/tree/master/ICP6/CelstoFahr)
+[Arduino Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP8/snippet-2.ino)
 
 ## Report
 
 ### Introduction
-Previous topics have covered the use of Node Red to receive information from remote systems. Full integration of an application, be it hardware or software, naturally requires the ability to send information to the remote systems as well. 
-In the advanced applications that have been discussed, whether it be home health care or property security for instance, it is desirable to be able to act on the data that is collected and analyzed. Even the weather station project, if it instead is representative of environmental controls for a home, the homeowner might wish to change the temperature in the house while away if pets are at home and changes in weather send an alert and require a change. This ability closes the loop on the functionality and interconnection of the IOT.
+Now that the computing power of the Raspberry Pi has been demonstrated in the previous ICP, and even though the Pi does have GPIOs, it is still preferable to use the Arduino for controlling tasks so that the Raspberry Pi can perform as it is designed rather than get bogged down with mundane tasks. It is also important to explore different schemes for interfacing different pieces of hardware within a larger IOT application.
  
 ### Objectives
-The objective of ICP 6 is to learn how to control the Arduino (representative of any remote system) using Node Red.
+The objective of ICP8 is to interface the Arduino with the Raspberry Pi with a basic serial connection using USB and I2C protocols.
 
 ### Approaches/Methods
-Since the Arduino is the platform of choice for functional integration with Node Red it is necessary to add nodes to the Node Red flow that will work specifically with the Arduino. Fortunately, there are nodes already developed and it is just a matter of installing them using the simple command:
-
-npm install node-red-node-arduino
-
-Once installed on the local system, the Arduino nodes can be added to the Node Red dashboard by going to Manage Pallet\Install and using the Search feature and keyword 'arduino'. Once installed, the nodes will appear with a new 'Arduino' category in the navigation bar. One node represents information sent from Node Red to the Arduino and the other node receives information from the Arduino into the Node Red flow.
-
-The other bit of code to consider is that which is loaded to the Arduino. The Arduino IDE has in its library a sketch that, when loaded, will configure the Arduino to send and receive instructions from Node Red. It can be found using the following path:
-
-Arduino IDE\Files\Examples\Firmata\Standard  Firmata
-
-The deliverables for the ICP are similar in nature and require a repeating input to clock the instructions to turn the LEDs on and off. A function node is created for Part 1 that simply toggles the state of the LED. The Node Red flow appears as follows:
-
-![Part 1 Flow](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/Part1pic.PNG)
-
-Part 2 is then created to send multiple messages on each clock cycle to command the Arduino to set the appropriate pins high or low to make a sequencing of lights to imitate a stop light. The Node Red flow appears as follows:
-
-![Part 2 Flow](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/Part2.PNG)
-
-Once the flow is deployed and the recurring timestamp is initiated, the function commands the Arduino and the LEDs respond accordingly.
+The code has been provided for writing a simple message out from the Arduino. It is then read serially by the Raspberry Pi using a USB connection between the two. A simple circuit is built to flash an LED so long as the expected message is received. This is viewed via VNC.
 
 ### Workflow
-As a matter of practice it is always a good idea to test steps as they are developed rather than try to build the complete circuit and code and then troubleshoot what may turn out to be multiple issues. Build a little, test a little, build a little more, is a good practice. To that end, a simple Arduino code was written and tested independent of Node Red just to make sure that the Arduino and the wiring to the LEDs was correct. This proved valuable, as a bad board connection failed to provide a good path for the LED circuit. Had this not been tested in this manner it is likely that a lot of time would have been wasted trying to troubleshoot a software problem that did not exist.
-
-Having corrected the problem, a simple toggle function node was created in Node Red and the pin command to the LED was successful on the first try. A different laptop was used to create the code for Part 2 and again, much time would have been lost had it not already been determined in previous ICPs that the laptop in question had a habit of dropping the COM port without sending a message. A quick correction to this issue and the flow worked correctly. As mentioned previously, the use of multiple messages from a single function node learned in ICP 5 was key to being able to control the LEDs effectively.
+With Python already installed on the Raspberry Pi, the provided code could be accessed directly on the remote laptop via the VNC. The Arduino code was loaded, but at first it did not appear that the Raspberry Pi was receiving the message. Running  repr() it was discovered that an embedded carriage return in the Arduino code was not being evaluated properly by the Python code on the Raspberry Pi. Once this was corrected, the program ran correctly and the LED flashed.
 
 ### Circuit
-The hardware circuit used with the Node Red flow above:
 
-![Hardware Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP6/CircuitPic.jpg)
+![ICP8 Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP8/ICP8Circuit.jpg)
 
 ### Parameters
-The parameters of ICP 6 incorporate the Node Red dashboard, the Node Red libraries, the Node Red flow, the Arduino, a serial connection, three LEDs, and various elements.
+The parameters of ICP8 incorporate the Raspberry Pi, the Arduino, a serial connection, Python, a single LED, and various elements.
 
 ### Evaluation & Discussion
-This was a very straight-forward ICP. Lessons learned on previous ICPs definitely helped save time in circuit implementation and code. It is gratifying that experience is helping to take the difficulty out of the project. More time will have to be given to looking at the Arduino 'Standard Firmata' sketch to better understand exactly how Node Red is being able to communicate with the Arduino.
-
-Likewise, the bonus material in how to create a custom node will prove to be very useful in future applications. It is similar to constructing an include file in software. It will be an important tool going forward.
+This was a very straight-forward ICP. It was very nice to have the code provided. It was a little tricky finding the cause of our initial program flaw and could really have cost a lot of time for someone unfamiliar with the differences between the Arduino .ino and how Python handles strings.
 
 ### Conclusion
-Thankfully, this ICP was not as difficult as past projects. Part of this was due to the very focused deliverables and part was due to all of the lessons learned while completing previous projects. Once again it proved to be a very interesting project. The application of the material learned in this ICP is very clear, especially as it relates to IOT projects.
+The ease of serial communication (provided the units are set up correctly) is another surprise. This ease of integration is far superior to writing low-level code to microcontrollers and processors, handling registers, setting control bits, and all of the other things that go into traditionally setting up protocols between ICs.
