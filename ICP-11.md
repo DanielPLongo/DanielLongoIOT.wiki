@@ -2,7 +2,7 @@
 
 [Motion Detector Video](https://www.youtube.com/watch?v=KDzlHEciy5U)
 
-[https://www.youtube.com/watch?v=A7-brLrQSKQ](Lie Detector Video)
+[Lie Detector Video](https://www.youtube.com/watch?v=A7-brLrQSKQ)
 
 [Lie Detector Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP11/lie_detector.ino)
 
