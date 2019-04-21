@@ -20,17 +20,18 @@ The approach followed the pattern developed in previous ICPs of starting simple 
 ### Workflow
 The workflow for the LED was fraught with difficulty. It was unclear if the NodeMCU was malfunctioning, but when a second device failed, the board was rechecked. The wiring was correct, but the breadboard had four different sectors that were bad. 
 There was some difficulty in getting the Arduino interface working properly, but once that was accomplished, the LED was able to be toggled with the board system blue LED.
-The mobile app was developed in MIT App Inventor and 
+The code was written for the NodeMCU to start the WiFi connection and then print the IP address to the serial monitor. This is the server address that the website and the mobile App use for interoperability. the program then runs listening if statements to respond to header strings for commands to initiate control of the LED or to send the sensor data to the client. The NodeMCU program writes the webpage. 
+The mobile app is then created in MIT App Inventor to act as another client. The software listens in the loop to identify each new client and then creates a string to hold incoming data from the client. This string information is then read by the NodeMCU to operate the same controls as does the website.
 
 ### Circuit
 
 ![Circuit for ICP13](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP13/ICP13_Circuit.jpg)
 
 ### Parameters
-The parameters of ICP11 incorporate the Arduino, its GPIOs, motion sensor, heartbeat sensor, breadboard, LEDs, and various wires.
+The parameters of ICP13 incorporate the NodeMCU, its GPIOs, Arduino IDE, MIT App Inventor, temperature sensor, breadboard, LEDs, and various wires.
 
 ### Evaluation & Discussion
-As purposed in the ICP11, the use of the sensors in these experiments gave us the first link between the IOT and human interface. It is easy to see how both of these sensors can be used to integrate activity in 3-dimensional space as a means of adding intelligence to IOT systems.
+This was a great ICP. As we have been working with the different applications I have been looking for a way to shrink the form factor of the hardware. The NodeMCU provides all of the processing power and GPIOs in such a small footprint. This is really the key to practical IOT systems. The final area of investigation is to work with discrete mobile power solutions.
 
 ### Conclusion
 This was another great ICP and another step forward in developing robust IOT solutions. 
