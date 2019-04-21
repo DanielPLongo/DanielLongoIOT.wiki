@@ -1,14 +1,10 @@
-Place holder for ICP13 report
 ### Code and Video
 
-[Motion Detector Video](https://www.youtube.com/watch?v=KDzlHEciy5U)
+[Demonstration Video](https://youtu.be/dcnEMEBzNn0)
 
-[Lie Detector Video](https://www.youtube.com/watch?v=A7-brLrQSKQ)
+[ESP8266 Software for LED and Sensor](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP13/esp8266LEDandSENSOR.ino)
 
-[Lie Detector Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP11/lie_detector.ino)
-
-[Motion Detector Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP11/motion_sensor.ino)
-
+[Android Mobile Control Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP13/LED_Control.aia)
 
 ## Report
 
@@ -27,8 +23,7 @@ The heartbeat sensor was wired up according to how we did it in the previous ICP
 
 ### Circuit
 
-[Circuit as seen in the video](https://www.youtube.com/watch?v=A7-brLrQSKQ)
-![Lie Detector Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP11/LieDetectorCircuit.PNG)
+![Circuit for ICP13](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP13/ICP13_Circuit.jpg)
 
 ### Parameters
 The parameters of ICP11 incorporate the Arduino, its GPIOs, motion sensor, heartbeat sensor, breadboard, LEDs, and various wires.
