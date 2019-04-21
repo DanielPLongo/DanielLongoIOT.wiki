@@ -9,17 +9,18 @@
 ## Report
 
 ### Introduction
-With everything that has been developed for the IOT thus far in the course, the interactivity has been largely two-dimensional. While the programming has provided the framework for data sharing between users and hardware, the main objective of IOT remains to integrate the systems with daily life. Life is 3-dimensional. To incorporate these systems into daily life means to provide a means of interacting with our actions and movements. It is necessary to now integrate sensors that track movement and action.
+The NodeMCU is a study in making IOT design more elegant by honing in on the things that truly make IOT possible and practical. It is not overloaded with peripherals that are seldom, if ever, used in day-to-day operations. The integrated Wi-Fi in a small form factor combined with a 2.4 GHz processor, a combined 100KB RAM, UART, SPI, and I2C with plenty of GPIOs, the NodeMCU has the power to host a webserver and fit discretely in the smallest of hardware builds. 
  
 ### Objectives
-The objective of ICP11 is to bring the IOT into the 3-dimensionality of life by integrating a motion sensor and using the heartbeat monitor to link the user to the system. The motion sensor will trigger an LED when activated and the heartbeat monitor will be used with code to simulate a 'lie detector' which operation can also be used as a means of assessing basic vitals.
+The objective of ICP13 is to showcase the abilities of the NodeMCU as a IOT web server. It will control GPIOs from a website interface as well as a mobile application. A sensor will then be integrated into the design such that it reports data to the mobile app and the website.
 
 ### Approaches/Methods
-The approach followed the pattern developed in previous ICPs of starting simple and then adding complexity. The method is to test the basic functionality of the sensor to make sure data is being received and can be interpreted to execute commands. Then, the code is expanded to meet the deliverables of the ICP.
+The approach followed the pattern developed in previous ICPs of starting simple and then adding complexity. The method is to test the basic functionality of the NodeMCU by making it perform a simple flash-the-LED routine. Once the hardware is confirmed, the mobile app is constructed and tested. Finally, the website is tested for functionality.
 
 ### Workflow
-In this case the workflow for the motion sensor was quite simple. The passive motion sensor was connected to the GPIO of the Arduino and when a signal is received, the code simply turns the LED on while the condition remains true.
-The heartbeat sensor was wired up according to how we did it in the previous ICP when it was used to calculate the beats per minute. In this case, the heartbeat monitor was used as a 'lie detector' under the supposition that the user's heartbeat would be elevated when the subject is lying. This is a very simplistic approach, but can be modeled successfully. A baseline is taken when the subject is at rest and speaking the truth. If the heartbeat exceeds a threshold set from an iterative approach to defining what this higher heartbeat looks like when not telling the truth, then the corresponding LED is lit.
+The workflow for the LED was fraught with difficulty. It was unclear if the NodeMCU was malfunctioning, but when a second device failed, the board was rechecked. The wiring was correct, but the breadboard had four different sectors that were bad. 
+There was some difficulty in getting the Arduino interface working properly, but once that was accomplished, the LED was able to be toggled with the board system blue LED.
+The mobile app was developed in MIT App Inventor and 
 
 ### Circuit
 
