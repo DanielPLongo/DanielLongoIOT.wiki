@@ -2,40 +2,40 @@ Placeholder for ICP14
 
 ### Code and Video
 
-[Motion Detector Video](https://www.youtube.com/watch?v=KDzlHEciy5U)
+[NAO code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP14/ICP14.crg)
 
-[Lie Detector Video](https://www.youtube.com/watch?v=A7-brLrQSKQ)
-
-[Lie Detector Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP11/lie_detector.ino)
-
-[Motion Detector Code](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP11/motion_sensor.ino)
+[Video Link](https://youtu.be/wq5Ry1Az3ng)
 
 
 ## Report
 
 ### Introduction
-With everything that has been developed for the IOT thus far in the course, the interactivity has been largely two-dimensional. While the programming has provided the framework for data sharing between users and hardware, the main objective of IOT remains to integrate the systems with daily life. Life is 3-dimensional. To incorporate these systems into daily life means to provide a means of interacting with our actions and movements. It is necessary to now integrate sensors that track movement and action.
+The NAO platform is an introduction to robot control using a combined graphical and code interface, much like the Node-Red and MIT App Inventor applications used thus far. The ICP also serves as a primer for thinking about how to integrate mechanization into the IOT environment. It is certainly a goal of IOT to include mechanization as an extension of its usefulness in our lives, whether this automation is represented by fixed utilities that assist in the home or work, or if the automation includes the mobility of a home companion as can be imagined with a more capable platform than the NAO.
  
 ### Objectives
-The objective of ICP11 is to bring the IOT into the 3-dimensionality of life by integrating a motion sensor and using the heartbeat monitor to link the user to the system. The motion sensor will trigger an LED when activated and the heartbeat monitor will be used with code to simulate a 'lie detector' which operation can also be used as a means of assessing basic vitals.
+The objective of ICP 14 is to program the NAO using the Choregraphe Suite and custom code to pull weather data from the internet and have the robot speak it.
 
 ### Approaches/Methods
-The approach followed the pattern developed in previous ICPs of starting simple and then adding complexity. The method is to test the basic functionality of the sensor to make sure data is being received and can be interpreted to execute commands. Then, the code is expanded to meet the deliverables of the ICP.
+The methodology of this particular ICP is very straight forward. First connectivity is tested with some simple voice and movement commands to the NAO using the Choregraphe software flow. Once connectivity is confirmed, custom code is inserted into the embedded command codes using Python to access the internet and retrieve current weather information.
 
 ### Workflow
-In this case the workflow for the motion sensor was quite simple. The passive motion sensor was connected to the GPIO of the Arduino and when a signal is received, the code simply turns the LED on while the condition remains true.
-The heartbeat sensor was wired up according to how we did it in the previous ICP when it was used to calculate the beats per minute. In this case, the heartbeat monitor was used as a 'lie detector' under the supposition that the user's heartbeat would be elevated when the subject is lying. This is a very simplistic approach, but can be modeled successfully. A baseline is taken when the subject is at rest and speaking the truth. If the heartbeat exceeds a threshold set from an iterative approach to defining what this higher heartbeat looks like when not telling the truth, then the corresponding LED is lit.
+The workflow for the ICP was in two parts; connecting to the robot and retrieving weather information from the internet. Connecting to the robot was straightforward. There were some difficulties at first which necessitated restarting the NAO. Once this was done, connectivity was not an issue going forward. A simple voice command was sent to have the NAO say hello. A motion command was then appended and the two were tested together successfully. 
+
+Connecting to the internet proved more difficult. The documentation for NAO is not as easily found as the documentation for other sensors and applications used thus far. No doubt this is due to the smaller community of users, since the NAO is very expensive. Ultimately, the three libraries that were needed were time, json, and urllib2. Apparently, Python3 'borrows' the urllib2 library from Python2.
+
+The following code snippet shows how the API key is used with a call to get the current weather information. The json is then parsed to extract the weather data (condition and temperature). The temperature, initially read in degrees Kelvin is then converted to Fahrenheit. These components form the structure of the sentence assignment. This variable is used with the native code for the voice command, such that the NAO robot will speak the sentence we define:
+
+![Code snippet](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP14/CodeSnippet.PNG) 
 
 ### Circuit
 
-[Circuit as seen in the video](https://www.youtube.com/watch?v=A7-brLrQSKQ)
-![Lie Detector Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP11/LieDetectorCircuit.PNG)
+![NAO Robot](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/ICP14/NAO.jpg)
 
 ### Parameters
-The parameters of ICP11 incorporate the Arduino, its GPIOs, motion sensor, heartbeat sensor, breadboard, LEDs, and various wires.
+NAO Robot, Choregraphe Suite, Python, openweathermap.org
 
 ### Evaluation & Discussion
-As purposed in the ICP11, the use of the sensors in these experiments gave us the first link between the IOT and human interface. It is easy to see how both of these sensors can be used to integrate activity in 3-dimensional space as a means of adding intelligence to IOT systems.
+The NAO interface is very easy. The graphical editing tool provided a simple means of quickly programming the robot to do basic pre-built functions. The embedded code, though editable, could have been commented better. It was difficult to determine where some of the variables were being pulled from. With a few lucky breakthroughs, the ICP did not take too long. It is, however, easy to see without these key insights, the ICP could have been very frustrating.
 
 ### Conclusion
-This was another great ICP and another step forward in developing robust IOT solutions. 
+Knowing that this ICP is a primer for the next Lab, it was worthwhile for two reasons. First it allows us to see the possibilities of the NAO to strategize how to complete the coming lab. Second, it was a great way to introduce the concept of mechanization as part of the IOT.
