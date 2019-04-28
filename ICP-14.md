@@ -1,4 +1,3 @@
-Placeholder for ICP14
 
 ### Code and Video
 
