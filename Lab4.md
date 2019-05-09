@@ -26,7 +26,7 @@ The workflow for this lab was not complicated. Much of what was used was accompl
 
 Choregraphe Flow Circuit
 
-![Choregraphe Flow Circuit](The sophistication of the robot's ability in this regard would be enhanced by a larger switch case library and associated actions.)
+![Choregraphe Flow Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab4/CircuitPic.PNG)
 
 ## Parameters
 
