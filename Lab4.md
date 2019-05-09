@@ -18,10 +18,6 @@ The objective of Lab 4 is to build upon the basic movement mechanics in the NAO 
 The approach involves creating a flow to interpret a keyword to execute a voice command. The NAO robot passes the keyword to a switch case populated with matching words and then uses that logic to direct the applicable action to the robot. Without a known module to simulate the voice recognition portion of the flow, a text box with the 'interpreted' word serves as the translated command and is fed into the switch case. To change commands in this manner it is necessary to connect to the desired word. The word passes successfully to the switch case and triggers the action. The action can be simulated in the virtual window by playing the flow.
 
 
-## Node-Red Dashboard.
-
-![Node Red Dashboard](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab2/Lab2NodeRedDashboard.PNG)
-
 ## Workflow
 
 The workflow for this lab was not complicated. Much of what was used was accomplished with ICP 14. The primary contribution was the use of the switch case. From there, it was just a matter of making the proper connections. 
@@ -30,7 +26,7 @@ The workflow for this lab was not complicated. Much of what was used was accompl
 
 Choregraphe Flow Circuit
 
-[Choregraphe Flow Circuit](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab4/CircuitPic.PNG)
+![Choregraphe Flow Circuit](The sophistication of the robot's ability in this regard would be enhanced by a larger switch case library and associated actions.)
 
 ## Parameters
 
