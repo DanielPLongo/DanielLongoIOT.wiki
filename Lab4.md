@@ -1,5 +1,5 @@
 ## Video and Code
-Lab4 Video Placeholder
+[Lab4 Video](https://youtu.be/U6y2vrN-zVI)
 
 [Lab4 .pml](https://github.com/DanielPLongo/DanielLongoIOT/blob/master/Lab4/Lab4.pml)
 
